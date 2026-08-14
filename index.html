@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Svalson CRM Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <strong>Svalson CRM</strong>
+            <span>Demo workspace</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Huvudmeny">
+          <button class="nav-item active" data-view="dashboard" title="Start">
+            <span class="icon">⌂</span><span>Start</span>
+          </button>
+          <button class="nav-item" data-view="customers" title="Kunder">
+            <span class="icon">◎</span><span>Kunder 360</span>
+          </button>
+          <button class="nav-item" data-view="sales" title="Sälj">
+            <span class="icon">▦</span><span>Pipeline</span>
+          </button>
+          <button class="nav-item" data-view="marketing" title="Marketing">
+            <span class="icon">✉</span><span>Marketing</span>
+          </button>
+          <button class="nav-item" data-view="service" title="Service">
+            <span class="icon">◌</span><span>Service</span>
+          </button>
+          <button class="nav-item" data-view="automation" title="Automation">
+            <span class="icon">⚙</span><span>Automation</span>
+          </button>
+          <button class="nav-item" data-view="insights" title="Insikter">
+            <span class="icon">◫</span><span>Insikter</span>
+          </button>
+          <button class="nav-item" data-view="platform" title="Plattform">
+            <span class="icon">◇</span><span>Plattform</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <div>
+            <strong>ISO/GDPR demo</strong>
+            <span>SSO, roller, audit logg</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input id="globalSearch" type="search" placeholder="Sök kunder, affärer, ärenden, kampanjer..." />
+          </div>
+          <div class="top-actions">
+            <select id="roleSelect" aria-label="Välj roll">
+              <option value="sales">Sälj</option>
+              <option value="marketing">Marketing</option>
+              <option value="service">Kundservice</option>
+              <option value="management">Ledning</option>
+            </select>
+            <button class="icon-button" id="notificationButton" title="Notiser">◉</button>
+            <button class="primary-button" id="quickCreate">+ Nytt</button>
+          </div>
+        </header>
+
+        <section id="searchResults" class="search-results hidden" aria-live="polite"></section>
+
+        <section class="view active" id="dashboard" data-title="Rollstyrd startpage">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Rollstyrd startpage</p>
+              <h1 id="dashboardTitle">Säljvy: dagens kundarbete</h1>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Startvyer">
+              <button class="segment active" data-dashboard-role="sales">Sälj</button>
+              <button class="segment" data-dashboard-role="marketing">Marketing</button>
+              <button class="segment" data-dashboard-role="service">Service</button>
+              <button class="segment" data-dashboard-role="management">Ledning</button>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric">
+              <span>Pipeline</span>
+              <strong>14,8 Mkr</strong>
+              <small>+18% mot mål</small>
+            </article>
+            <article class="metric">
+              <span>Aktiviteter idag</span>
+              <strong>34</strong>
+              <small>9 försenade to-dos</small>
+            </article>
+            <article class="metric">
+              <span>NPS</span>
+              <strong>48</strong>
+              <small>2 signaler kräver åtgärd</small>
+            </article>
+            <article class="metric">
+              <span>Support SLA</span>
+              <strong>91%</strong>
+              <small>4 kritiska ärenden</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel span-2">
+              <div class="panel-head">
+                <h2>Proaktiva signaler</h2>
+                <button class="ghost-button" data-view-link="insights">Öppna BI</button>
+              </div>
+              <div id="signalList" class="signal-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Global agenda</h2>
+                <button class="ghost-button" id="completeTask">Markera klar</button>
+              </div>
+              <div id="todoList" class="todo-list"></div>
+            </section>
+            <section class="panel span-2">
+              <div class="panel-head">
+                <h2>Karta och besöksplanering</h2>
+                <button class="ghost-button" data-view-link="customers">Visa kunder</button>
+              </div>
+              <div class="map-demo">
+                <div class="map-pin p1"><span>3</span></div>
+                <div class="map-pin p2"><span>7</span></div>
+                <div class="map-pin p3"><span>2</span></div>
+                <div class="route-line r1"></div>
+                <div class="route-line r2"></div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Live inbox</h2>
+                <button class="ghost-button" data-view-link="service">Öppna</button>
+              </div>
+              <div id="inboxList" class="message-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="customers" data-title="Komplett kundöversikt">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Kundresan samlad</p>
+              <h1>Komplett kundöversikt</h1>
+            </div>
+            <button class="primary-button" id="addContact">+ Kontakt</button>
+          </div>
+          <div class="customer-layout">
+            <section class="panel customer-list-panel">
+              <div class="panel-head">
+                <h2>Bolag</h2>
+                <button class="ghost-button" id="toggleListMode">Tabell</button>
+              </div>
+              <div id="customerList" class="customer-list"></div>
+            </section>
+            <section class="panel customer-detail-panel">
+              <div id="customerDetail"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="sales" data-title="Pipeline och offert">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Sälj, CPQ och eSign</p>
+              <h1>Pipeline management</h1>
+            </div>
+            <div class="toolbar">
+              <select id="pipelineFilter" aria-label="Pipelinefilter">
+                <option value="all">Alla segment</option>
+                <option value="enterprise">Enterprise</option>
+                <option value="growth">Growth</option>
+              </select>
+              <button class="primary-button" id="quoteButton">Skapa offert</button>
+            </div>
+          </div>
+          <div id="pipelineBoard" class="pipeline-board"></div>
+          <div class="sales-lower">
+            <section class="panel">
+              <div class="panel-head"><h2>CPQ-konfigurator</h2></div>
+              <div class="configurator">
+                <label><span>Licenser</span><input id="licenseRange" type="range" min="10" max="250" value="80" /></label>
+                <label><span>Moduler</span><input id="moduleRange" type="range" min="2" max="9" value="6" /></label>
+                <output id="quoteOutput">Offert: 642 000 kr/år</output>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Dokument och eSign</h2></div>
+              <div id="documentList" class="document-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="marketing" data-title="Marketing automation">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Lead capture, segment och kampanj</p>
+              <h1>Marketing automation</h1>
+            </div>
+            <button class="primary-button" id="launchCampaign">Starta kampanj</button>
+          </div>
+          <div class="marketing-grid">
+            <section class="panel span-2">
+              <div class="panel-head"><h2>Kampanjer och events</h2></div>
+              <div id="campaignList" class="campaign-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Segment</h2></div>
+              <div class="segment-builder">
+                <button class="filter-chip active">Kunder i Stockholm</button>
+                <button class="filter-chip">NPS < 7</button>
+                <button class="filter-chip">Öppnat nyhetsbrev</button>
+                <button class="filter-chip">ERP-kund</button>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Survey/NPS</h2></div>
+              <div class="nps-meter"><span style="--score: 76%"></span></div>
+              <p class="panel-copy">128 svar, NPS 48, 17 ambassadörer redo för referenscase.</p>
+            </section>
+            <section class="panel span-2">
+              <div class="panel-head"><h2>Omnichannel inbox</h2></div>
+              <div id="channelList" class="channel-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="service" data-title="Kundservice">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Ticket, portal och AI-chat</p>
+              <h1>Kundservice cockpit</h1>
+            </div>
+            <button class="primary-button" id="newTicket">+ Ärende</button>
+          </div>
+          <div class="service-grid">
+            <section class="panel span-2">
+              <div class="panel-head"><h2>Ärendekö</h2><button class="ghost-button" id="prioritizeTickets">Prioritera</button></div>
+              <div id="ticketList" class="ticket-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>AI-chatbot</h2></div>
+              <div class="chat-demo">
+                <div class="chat-message customer">Kan jag flytta leveransen?</div>
+                <div class="chat-message bot">Jag hittade ordern och föreslår tre tider. Vill du att jag bokar tisdag 09:00?</div>
+                <button class="ghost-button full-width" id="chatEscalate">Skicka till agent</button>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Kundportal</h2></div>
+              <div class="portal-preview">
+                <div><strong>4</strong><span>öppna ärenden</span></div>
+                <div><strong>12</strong><span>dokument</span></div>
+                <div><strong>98%</strong><span>GDPR samtycke</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="automation" data-title="Workflows">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">No-code workflow designer</p>
+              <h1>Automation och processer</h1>
+            </div>
+            <button class="primary-button" id="runWorkflow">Kör flöde</button>
+          </div>
+          <div class="automation-layout">
+            <section class="panel span-2">
+              <div class="panel-head"><h2>Workflow canvas</h2></div>
+              <div id="workflowCanvas" class="workflow-canvas"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Checklistor</h2></div>
+              <div id="checklist" class="checklist"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Processvisualisering</h2></div>
+              <div class="process-steps">
+                <span class="done">Lead</span>
+                <span class="done">Kvalificerad</span>
+                <span class="active">Offert</span>
+                <span>Signering</span>
+                <span>Onboarding</span>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="insights" data-title="BI och mål">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Dashboards, forecast och AI</p>
+              <h1>Insikter och mål</h1>
+            </div>
+            <button class="primary-button" id="askAi">Fråga AI</button>
+          </div>
+          <div class="insight-grid">
+            <section class="panel span-2">
+              <div class="panel-head"><h2>Forecast</h2></div>
+              <div class="bar-chart" id="forecastChart"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Måltracking</h2></div>
+              <div class="goal-ring"><span>82%</span></div>
+              <p class="panel-copy">Aktivitetsmål Q3: 612 av 746 aktiviteter klara.</p>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Call outs</h2></div>
+              <div class="callout warning">Avtalsrisk hos Nordic Fiber</div>
+              <div class="callout success">Merförsäljning hos Atrium Park</div>
+              <div class="callout info">Nytt GDPR-samtycke saknas</div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="platform" data-title="Plattform och säkerhet">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Konfiguration, integration och säkerhet</p>
+              <h1>Plattform</h1>
+            </div>
+            <button class="primary-button" id="syncApi">Synka API</button>
+          </div>
+          <div class="platform-grid">
+            <section class="panel">
+              <div class="panel-head"><h2>Anpassade fält</h2></div>
+              <div id="fieldList" class="field-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Integrationer</h2></div>
+              <div id="integrationList" class="integration-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Behörighet</h2></div>
+              <div class="permission-list">
+                <label><input type="checkbox" checked /> SSO med Azure AD</label>
+                <label><input type="checkbox" checked /> Rollbaserad åtkomst</label>
+                <label><input type="checkbox" /> On-prem deployment</label>
+                <label><input type="checkbox" checked /> GDPR-portal</label>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>API-händelser</h2></div>
+              <div id="eventLog" class="event-log"></div>
+            </section>
+            <section class="panel span-2">
+              <div class="panel-head"><h2>Funktionskarta mot Lime CRM</h2></div>
+              <div id="featureMatrix" class="feature-matrix"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
